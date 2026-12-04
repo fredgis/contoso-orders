@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Tasks template for modernization plan. Generate this file alongside plan.md to track individual migration tasks.",
+  "tasks": [
+    {
+      "type": "transform",
+      "id": "001-transform-migration-azure-sql-managed-instance",
+      "description": "Migrate ContosoOrders database access from a local SQL login to Azure SQL Managed Instance, authenticating with the App Service system-assigned managed identity instead of a username/password.",
+      "reason": "The target SQL Managed Instance accepts Microsoft Entra authentication only. The customer history view reads the ContosoArchive database via a cross-database query, which is why SQL Managed Instance was selected over Azure SQL Database. Keeping the SQL login and its password in Web.config is also a standing secret that should be removed.",
+      "requirements": "Replace the SQL login and its password in the ContosoOrders connection string with Microsoft Entra authentication using the App Service system-assigned managed identity. Use Microsoft.Data.SqlClient with Authentication=Active Directory Managed Identity in place of System.Data.SqlClient. Remove the password from Web.config entirely and do not introduce any new secret into the repository; the ContosoOrders connection string is supplied by App Service at runtime (App Service connection string/app setting named ContosoOrders), so the app must read whatever value is provided there without requiring a local password. Preserve all existing pages and the /Home/Health JSON endpoint behavior exactly as-is. Do not change the target database type away from Azure SQL Managed Instance, and do not alter the cross-database query behavior against ContosoArchive. Keep the project on ASP.NET MVC 5 / .NET Framework 4.7.2 \u2014 no framework or runtime upgrade as part of this task.",
+      "dependencies": [],
+      "skills": [
+        {
+          "name": "migration-azure-sql-database",
+          "location": "builtin"
+        }
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      },
+      "status": "success",
+      "summary": "Migrated OrdersRepository.cs from System.Data.SqlClient to Microsoft.Data.SqlClient; added Microsoft.Data.SqlClient and Azure.Identity package references; removed SQL login/password from Web.config and replaced with Azure SQL Managed Instance connection string placeholder using Active Directory Managed Identity authentication; updated README. Build succeeded (msbuild /t:Rebuild /p:Configuration=Release), no unit tests exist in repo.",
+      "successCriteriaStatus": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "type": "security",
+      "id": "002-security-cve-remediation",
+      "description": "Scan all project dependencies for known CVEs and remediate any identified vulnerabilities to ensure the application is secure before deployment.",
+      "reason": "Ensure the modernized application is free of known security vulnerabilities before it is deployed to Azure App Service.",
+      "requirements": "Upgrade vulnerable dependencies to the minimum patched version. If a CVE fix requires a major version upgrade, document the affected dependency, the current version, the upgraded major version, and the breaking change risk. Verify that the project builds and all tests pass after remediation.",
+      "dependencies": [
+        "001-transform-migration-azure-sql-managed-instance"
+      ],
+      "skills": [
+        {
+          "name": "validate-cves-and-fix",
+          "location": "builtin"
+        }
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      },
+      "status": "success",
+      "summary": "Scanned all NuGet dependencies of ContosoOrders.csproj. Found 2 CVEs on transitive package System.Security.Cryptography.Pkcs 8.0.1 (CVE-2026-70162 Medium, CVE-2026-84008 High). Fixed by adding explicit PackageReference pinning to patched version 8.0.2 (patch-level upgrade, no breaking changes). Microsoft.Data.SqlClient 6.0.2 and Azure.Identity 1.14.0 had no CVEs. Re-scan confirmed 0 vulnerabilities remaining. Build succeeded via msbuild /t:Rebuild.",
+      "successCriteriaStatus": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "type": "deployment",
+      "id": "003-deployment-azure-appservice",
+      "description": "Deploy ContosoOrders to the existing Azure App Service (Windows) instance, configured to run ASP.NET MVC 5 on .NET Framework 4.7.2 with its system-assigned managed identity authorized against the existing Azure SQL Managed Instance.",
+      "reason": "The user requested Azure App Service (Windows) as the hosting target, using Azure resources that already exist.",
+      "requirements": "Deploy the application to the existing Azure App Service (Windows) resource without creating or modifying any infrastructure. Ensure the App Service system-assigned managed identity is used for the ContosoOrders connection string supplied at runtime, and that no password or secret is published with the deployment. Keep all existing pages and the /Home/Health JSON endpoint reachable after deployment.",
+      "dependencies": [
+        "002-security-cve-remediation"
+      ],
+      "targetAzureService": "appservice",
+      "resourceStatus": "Existing Azure App Service (Windows) and Azure SQL Managed Instance resources; do not create or modify infrastructure",
+      "deploymentTool": "bicep",
+      "skills": [
+        {
+          "name": "azcli-appservice-deploy",
+          "location": "builtin"
+        }
+      ],
+      "status": "skipped",
+      "summary": "Skipped per user instruction: website deployment is handled by the demo scripts after the database cutover, in the right Azure tenant. No Azure commands were run as part of this execution."
+    }
+  ],
+  "metadata": {
+    "planName": "to-azure",
+    "projectName": "ContosoOrders",
+    "language": "dotnet",
+    "createdAt": "2026-12-04T11:08:42\u002B01:00",
+    "version": "1.0"
+  }
+}

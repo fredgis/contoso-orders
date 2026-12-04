@@ -1,0 +1,3 @@
+# Assessment reports and raw dependency dumps hold local paths: kept out of git.
+assessment/
+**/deps-raw.json
