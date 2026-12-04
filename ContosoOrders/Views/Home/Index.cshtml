@@ -1,0 +1,68 @@
+@model ContosoOrders.DashboardModel
+@{
+    ViewBag.Title = "Orders";
+    ViewBag.Server = Model.Server;
+}
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <p class="notice">@Model.Message</p>
+}
+<section class="kpis">
+    <div class="kpi"><span class="value">@Model.CustomerCount.ToString("N0")</span><span class="label">Customers</span></div>
+    <div class="kpi"><span class="value">@Model.OrderCount.ToString("N0")</span><span class="label">Current orders</span></div>
+    <div class="kpi"><span class="value">@Model.ArchivedCount.ToString("N0")</span><span class="label">Archived orders</span></div>
+    <div class="kpi"><span class="value">@Model.Revenue30Days.ToString("C0", System.Globalization.CultureInfo.GetCultureInfo("en-IE"))</span><span class="label">Revenue, last 30 days</span></div>
+</section>
+
+<section class="grid">
+    <div class="card">
+        <h2>Latest orders</h2>
+        <table>
+            <thead><tr><th>Order</th><th>Customer</th><th>City</th><th>Date</th><th>Status</th><th class="num">Total</th></tr></thead>
+            <tbody>
+                @foreach (var o in Model.Orders)
+                {
+                    <tr>
+                        <td>@o.OrderId</td>
+                        <td>@o.Customer</td>
+                        <td>@o.City</td>
+                        <td>@o.OrderDate.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td><span class="status status-@o.Status.ToLowerInvariant()">@o.Status</span></td>
+                        <td class="num">@o.Total.ToString("N2")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>New order</h2>
+        @using (Html.BeginForm("Create", "Home", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            <label>Customer
+                <select name="customerId">
+                    @foreach (var c in Model.Customers) { <option value="@c.Id">@c.Label</option> }
+                </select>
+            </label>
+            <label>Product
+                <select name="productId">
+                    @foreach (var p in Model.Products) { <option value="@p.Id">@p.Label</option> }
+                </select>
+            </label>
+            <label>Quantity
+                <input type="number" name="quantity" value="1" min="1" max="20" />
+            </label>
+            <button type="submit">Create order</button>
+        }
+
+        <h2>Customer history</h2>
+        <p class="hint">Current and archived orders together. The archive lives in another database.</p>
+        <ul class="links">
+            @foreach (var c in Model.Customers.GetRange(0, Math.Min(5, Model.Customers.Count)))
+            {
+                <li><a href="@Url.Action("History", "Home", new { id = c.Id })">@c.Label</a></li>
+            }
+        </ul>
+    </div>
+</section>

@@ -1,0 +1,27 @@
+@model ContosoOrders.HistoryModel
+@{
+    ViewBag.Title = "Customer history";
+    ViewBag.Server = Model.Server;
+    int archived = 0;
+    foreach (var o in Model.Orders) { if (o.IsArchived) { archived++; } }
+}
+<p><a href="@Url.Action("Index", "Home")">&larr; Back to orders</a></p>
+<div class="card">
+    <h2>@Model.CustomerName</h2>
+    <p class="hint">@Model.Orders.Count orders, including @archived from the archive database (ContosoArchive).</p>
+    <table>
+        <thead><tr><th>Order</th><th>Date</th><th>Status</th><th class="num">Total</th><th>Source</th></tr></thead>
+        <tbody>
+            @foreach (var o in Model.Orders)
+            {
+                <tr>
+                    <td>@o.OrderId</td>
+                    <td>@o.OrderDate.ToString("yyyy-MM-dd")</td>
+                    <td><span class="status status-@o.Status.ToLowerInvariant()">@o.Status</span></td>
+                    <td class="num">@o.Total.ToString("N2")</td>
+                    <td>@(o.IsArchived ? "Archive" : "Current")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

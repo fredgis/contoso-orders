@@ -1,0 +1,33 @@
+@{
+    ContosoOrders.ServerInfo server = ViewBag.Server as ContosoOrders.ServerInfo;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title - Contoso Orders</title>
+    <link rel="stylesheet" href="@Url.Content("~/Content/site.css")" />
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="@Url.Action("Index", "Home")">Contoso Orders</a>
+        @if (server != null)
+        {
+            <div class="hosting @(server.IsAzure ? "is-azure" : "is-legacy")">
+                <span><strong>Web</strong> @server.WebHost</span>
+                <span><strong>Database</strong> @server.DbEngine</span>
+            </div>
+        }
+    </header>
+    <main class="page">
+        @RenderBody()
+    </main>
+    <footer class="footer">
+        @if (server != null)
+        {
+            <span>Served by @server.WebHost &middot; Database server @server.DbServer &middot; Engine @server.DbEngine (@server.DbVersion)</span>
+        }
+    </footer>
+</body>
+</html>
