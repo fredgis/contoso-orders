@@ -7,7 +7,7 @@ Internal order entry and customer order-history portal used by Contoso sales sta
 
 ---
 
-## System Architecture (On-Premises, Single Server)
+## System architecture (on-premises, single server)
 
 ```mermaid
 flowchart LR
@@ -45,7 +45,7 @@ flowchart LR
 
 ---
 
-## Technical Stack
+## Technical stack
 
 | Component | Version / Configuration | Notes |
 |---|---|---|
@@ -58,7 +58,7 @@ flowchart LR
 
 ---
 
-## Application Endpoints
+## Application endpoints
 
 | Route | Method | Description |
 |---|---|---|
@@ -69,17 +69,13 @@ flowchart LR
 
 ---
 
-## Database Objects & Cross-Database Dependency
+## Database objects and cross-database dependency
 
-The `ContosoOrders` database depends directly on `ContosoArchive` on the same SQL Server instance:
-
-- **`dbo.vCustomerHistory`** (`ContosoOrders`): unions `ContosoOrders.dbo.Orders` with `ContosoArchive.dbo.ArchivedOrders` using a **three-part object name** (`ContosoArchive.dbo.ArchivedOrders`).
-- **`dbo.usp_CreateOrder`** (`ContosoOrders`): inserts an order header and line item transactionally inside `ContosoOrders`.
-- Both databases must remain co-located on the same SQL Server instance (or the view must be refactored) for `/Home/History/{id}` to function.
+`ContosoOrders` depends directly on `ContosoArchive` on the same SQL Server instance. The view `dbo.vCustomerHistory` in `ContosoOrders` unions `ContosoOrders.dbo.Orders` with `ContosoArchive.dbo.ArchivedOrders` using a three-part name, while `dbo.usp_CreateOrder` inserts an order header and line item transactionally inside `ContosoOrders`. Both databases must stay on the same SQL Server instance (or the view must be rewritten) for `/Home/History/{id}` to work.
 
 ---
 
-## Local Build & IIS Deployment
+## Local build and IIS deployment
 
 ### Prerequisites
 
@@ -92,7 +88,7 @@ The `ContosoOrders` database depends directly on `ContosoArchive` on the same SQ
 msbuild ContosoOrders.sln /restore /p:Configuration=Release
 ```
 
-### IIS Deployment Checklist (2014 Standard Runbook)
+### IIS deployment checklist (2014 standard runbook)
 
 1. Publish Release output to `C:\inetpub\ContosoOrders` on `CONTOSO-SQL14`.
 2. Verify the `ContosoOrders` connection string in `Web.config` points to `Server=localhost;Database=ContosoOrders;User Id=contoso_app;Password=<secret>;`.
@@ -100,9 +96,6 @@ msbuild ContosoOrders.sln /restore /p:Configuration=Release
 
 ---
 
-## Operational Notes & Known Technical Debt
+## Operational notes and known technical debt
 
-- **Single point of failure:** IIS and SQL Server share a single host (`CONTOSO-SQL14`) with no high availability or automated offsite backup schedule.
-- **Plaintext database credentials:** The application connects with a static SQL login (`contoso_app`) stored in `Web.config`.
-- **SQL Server 2014 lifecycle:** SQL Server 2014 Express reached End of Extended Support in July 2024 (no further security updates).
-- **Tight database coupling:** `dbo.vCustomerHistory` requires cross-database three-part queries between `ContosoOrders` and `ContosoArchive`.
+IIS and SQL Server share one machine (`CONTOSO-SQL14`) with no high availability and no offsite backup schedule. The website signs in with a static SQL login (`contoso_app`) stored in `Web.config`. SQL Server 2014 Express left extended support in July 2024, so it receives no further security patches. Finally, `dbo.vCustomerHistory` reads `ContosoArchive.dbo.ArchivedOrders` via a three-part name, which ties both databases to the same SQL Server instance.
