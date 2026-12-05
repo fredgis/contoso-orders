@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 468" width="1120" height="468" role="img" aria-label="Contoso Orders modern Azure PaaS architecture">
+  <title>Contoso Orders: Target Architecture on Azure PaaS</title>
+  <style>
+    text { font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; fill: #242424; }
+    .h1 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; font-size: 18px; font-weight: 700; fill: #132030; }
+    .sub { font-size: 12.5px; fill: #52667a; }
+    .zone-title { font-size: 13px; font-weight: 700; fill: #0f6cbd; }
+    .sub-title { font-size: 11.5px; font-weight: 700; letter-spacing: 0.03em; }
+    .card-title { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; font-size: 15.5px; font-weight: 700; fill: #132030; }
+    .card-sub { font-size: 12px; fill: #4b5d70; }
+    .chip { font-size: 11px; font-weight: 600; }
+    .db-title { font-size: 13.5px; font-weight: 700; fill: #132030; }
+    .db-sub { font-size: 11.5px; fill: #4b5d70; }
+    .edge-lbl { font-size: 11.5px; font-weight: 600; }
+    .edge-sub { font-size: 10.5px; fill: #52667a; }
+    .foot { font-size: 11.5px; font-weight: 600; fill: #425466; }
+  </style>
+  <defs>
+    <symbol id="az-users" viewBox="0 0 18 18"><defs><linearGradient id="az-users-be92901b-ec33-4c65-adf1-9b0eed06d677" x1="9" y1="6.88" x2="9" y2="20.45" gradientUnits="userSpaceOnUse"><stop offset="0.22" stop-color="#32d4f5" /><stop offset="1" stop-color="#198ab3" /></linearGradient><linearGradient id="az-users-b46fc246-25d8-4398-8779-1042e8cacae7" x1="8.61" y1="-0.4" x2="9.6" y2="11.92" gradientUnits="userSpaceOnUse"><stop offset="0.22" stop-color="#32d4f5" /><stop offset="1" stop-color="#198ab3" /></linearGradient></defs><path d="M15.72,18a1.45,1.45,0,0,0,1.45-1.45.47.47,0,0,0,0-.17C16.59,11.81,14,8.09,9,8.09S1.34,11.24.83,16.39A1.46,1.46,0,0,0,2.14,18H15.72Z" fill="url(#az-users-be92901b-ec33-4c65-adf1-9b0eed06d677)" /><path d="M9,9.17a4.59,4.59,0,0,1-2.48-.73L9,14.86l2.44-6.38A4.53,4.53,0,0,1,9,9.17Z" fill="#fff" opacity="0.8" /><circle cx="9.01" cy="4.58" r="4.58" fill="url(#az-users-b46fc246-25d8-4398-8779-1042e8cacae7)" /></symbol>
+<symbol id="az-identity" viewBox="0 0 18 18"><defs><linearGradient id="az-identity-uuid-38c07977-ab9a-48eb-a668-cda3102bbd85" x1="7.697" y1="779.168" x2="14.082" y2="786.631" gradientTransform="translate(0 791.516) scale(1 -1)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#225086" /><stop offset="1" stop-color="#0055c5" /></linearGradient><linearGradient id="az-identity-uuid-aed4a7bc-b380-4c34-b841-2d0f34d24f17" x1="6.364" y1="778.164" x2="6.364" y2="794.412" gradientTransform="translate(0 791.516) scale(1 -1)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6df" /><stop offset="1" stop-color="#0294e4" /></linearGradient><linearGradient id="az-identity-uuid-e2a7b7f2-bf16-4a76-ba27-7d149ab8a194" x1="9.001" y1="775.956" x2="9.001" y2="794.845" gradientTransform="translate(0 791.516) scale(1 -1)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#44dbf9" /><stop offset="1" stop-color="#cbf8ff" /></linearGradient><linearGradient id="az-identity-uuid-c67f3364-071c-41f9-a175-d3de1f837e0a" x1="13.5" y1="774.721" x2="13.5" y2="790.782" gradientTransform="translate(0 791.516) scale(1 -1)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#041642" /><stop offset="1" stop-color="#041642" stop-opacity=".25" /></linearGradient></defs><g><path d="m17.647,9.906L10.147,1.445c-.599-.676-1.694-.676-2.294,0L.353,9.906c-.579.654-.428,1.641.323,2.111l7.499,4.688c.5.313,1.148.313,1.648,0l7.499-4.688c.751-.469.902-1.457.323-2.111h0Z" fill="url(#az-identity-uuid-38c07977-ab9a-48eb-a668-cda3102bbd85)" stroke-width="0" /><path d="m10.148,1.445c-.599-.676-1.694-.676-2.294,0L.354,9.906c-.579.654-.428,1.641.323,2.111,0,0,2.776,1.735,3.126,1.954.388.242,1.033.511,1.715.511.621,0,1.197-.18,1.676-.487,0,0,0,0,.002-.001l1.804-1.128-4.364-2.728,4.474-5.047c.55-.627,1.377-1.026,2.302-1.026.472,0,.917.107,1.314.292l-2.579-2.909v-.002Z" fill="url(#az-identity-uuid-aed4a7bc-b380-4c34-b841-2d0f34d24f17)" stroke-width="0" /><polygon points="4.636 10.138 4.688 10.17 9.001 12.866 9.001 12.866 13.365 10.138 13.366 10.138 13.365 10.138 9.001 5.214 4.636 10.138" fill="url(#az-identity-uuid-e2a7b7f2-bf16-4a76-ba27-7d149ab8a194)" stroke-width="0" /><path d="m9.001,16.939c.287,0,.574-.078.824-.234l7.499-4.688c.751-.469.902-1.457.323-2.111L10.148,1.445c-.3-.338-.723-.507-1.147-.507v16.001Z" fill="url(#az-identity-uuid-c67f3364-071c-41f9-a175-d3de1f837e0a)" fill-opacity=".5" isolation="isolate" opacity=".5" stroke-width="0" /></g><g><path id="az-identity-uuid-f6648d86-048a-4f40-a6df-7ce120116a98" d="m16.512,10.831c.464-.458.468-1.206.01-1.67-.003-.003-.006-.006-.01-.01h0l-2.035-2.035c-.461-.461-1.208-.461-1.669,0h0l-2.035,2.035c-.456.467-.456,1.213,0,1.679l1.7,1.7c.061.063.094.147.092.234v3.155c-.003.108.041.213.122.285l.773.773c.095.104.255.112.359.017.006-.005.012-.011.017-.017l.743-.743h0l.448-.448c.058-.059.058-.154,0-.214l-.316-.315c-.067-.059-.074-.162-.014-.23.005-.005.009-.01.014-.014l.316-.316c.059-.063.059-.161,0-.224l-.316-.316c-.065-.054-.073-.15-.019-.215.006-.007.012-.013.019-.019l.316-.326c.058-.059.058-.154,0-.214l-.448-.448v-.163l1.934-1.944Zm-2.87-3.226c.371,0,.672.301.672.672s-.301.672-.672.672-.672-.301-.672-.672h0c0-.371.301-.672.672-.672Z" fill="#ffca00" stroke-width="0" /><path id="az-identity-uuid-e1697bf4-8e5d-4d62-90c9-6569d79d4944" d="m13.133,16.042h0c.055.057.145.058.201.003.031-.03.047-.072.043-.115v-2.605c.002-.051-.021-.1-.061-.132h0c-.064-.045-.153-.03-.199.034-.02.029-.029.064-.025.098v2.555c-.02.058-.004.122.041.163Z" fill="#ff9300" isolation="isolate" opacity=".75" stroke-width="0" /><rect id="az-identity-uuid-c930d4c2-9f41-48c7-adf7-acbd73af6fbf" x="12.014" y="9.834" width="3.348" height=".397" rx=".183" ry=".183" fill="#ff9300" isolation="isolate" opacity=".75" stroke-width="0" /><rect id="az-identity-uuid-755aaa46-8b89-45f5-9da0-8a42782c5ddd" x="12.014" y="10.475" width="3.348" height=".397" rx=".183" ry=".183" fill="#ff9300" isolation="isolate" opacity=".75" stroke-width="0" /></g></symbol>
+<symbol id="az-appservice" viewBox="0 0 18 18"><defs><radialGradient id="az-appservice-e2cf8746-c9a8-4eee-86c2-4951983c6032" cx="13428.81" cy="3518.86" r="56.67" gradientTransform="translate(-2005.33 -518.83) scale(0.15)" gradientUnits="userSpaceOnUse"><stop offset="0.18" stop-color="#5ea0ef" /><stop offset="1" stop-color="#0078d4" /></radialGradient><linearGradient id="az-appservice-bdd213dd-d313-473c-8ff4-0133fd3a9033" x1="4.4" y1="11.48" x2="4.37" y2="7.53" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ccc" /><stop offset="1" stop-color="#fcfcfc" /></linearGradient><linearGradient id="az-appservice-afcc63c5-3649-4476-a742-bcb53a569f3c" x1="10.13" y1="15.45" x2="10.13" y2="11.9" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ccc" /><stop offset="1" stop-color="#fcfcfc" /></linearGradient><linearGradient id="az-appservice-bd873f0b-9954-4aa5-a3df-9f4c64e8729d" x1="14.18" y1="11.15" x2="14.18" y2="7.38" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ccc" /><stop offset="1" stop-color="#fcfcfc" /></linearGradient></defs><path id="az-appservice-ee75dd06-1aca-4f76-9d11-d05a284020ad" d="M14.21,15.72A8.5,8.5,0,0,1,3.79,2.28l.09-.06a8.5,8.5,0,0,1,10.33,13.5" fill="url(#az-appservice-e2cf8746-c9a8-4eee-86c2-4951983c6032)" /><path d="M6.69,7.23A13,13,0,0,1,15.6,3.65a8.47,8.47,0,0,0-1.49-1.44,14.34,14.34,0,0,0-4.69,1.1A12.54,12.54,0,0,0,5.34,6.13,2.76,2.76,0,0,1,6.69,7.23Z" fill="#fff" opacity="0.6" /><path d="M2.48,10.65a17.86,17.86,0,0,0-.83,2.62,7.82,7.82,0,0,0,.62.92c.18.23.35.44.55.65A17.94,17.94,0,0,1,3.9,11.37,2.76,2.76,0,0,1,2.48,10.65Z" fill="#fff" opacity="0.6" /><path d="M3.46,6.11a12,12,0,0,1-.69-2.94,8.15,8.15,0,0,0-1.1,1.45A12.69,12.69,0,0,0,2.24,7,2.69,2.69,0,0,1,3.46,6.11Z" fill="#f2f2f2" opacity="0.55" /><circle cx="4.38" cy="8.68" r="2.73" fill="url(#az-appservice-bdd213dd-d313-473c-8ff4-0133fd3a9033)" /><path d="M8.36,13.67A1.77,1.77,0,0,1,8.9,12.4a11.88,11.88,0,0,1-2.53-1.86,2.74,2.74,0,0,1-1.49.83,13.1,13.1,0,0,0,1.45,1.28A12.12,12.12,0,0,0,8.38,13.9,1.79,1.79,0,0,1,8.36,13.67Z" fill="#f2f2f2" opacity="0.55" /><path d="M14.66,13.88a12,12,0,0,1-2.76-.32.41.41,0,0,1,0,.11,1.75,1.75,0,0,1-.51,1.24,13.69,13.69,0,0,0,3.42.24A8.21,8.21,0,0,0,16,13.81,11.5,11.5,0,0,1,14.66,13.88Z" fill="#f2f2f2" opacity="0.55" /><circle cx="10.13" cy="13.67" r="1.78" fill="url(#az-appservice-afcc63c5-3649-4476-a742-bcb53a569f3c)" /><path d="M12.32,8.93a1.83,1.83,0,0,1,.61-1A25.5,25.5,0,0,1,8.47,3.79a16.91,16.91,0,0,1-2-2.92,7.64,7.64,0,0,0-1.09.42A18.14,18.14,0,0,0,7.53,4.47,26.44,26.44,0,0,0,12.32,8.93Z" fill="#f2f2f2" opacity="0.7" /><circle cx="14.18" cy="9.27" r="1.89" fill="url(#az-appservice-bd873f0b-9954-4aa5-a3df-9f4c64e8729d)" /><path d="M17.35,10.54,17,10.37l0,0-.3-.16-.06,0L16.38,10l-.07,0L16,9.8a1.76,1.76,0,0,1-.64.92c.12.08.25.15.38.22l.08.05.35.19,0,0,.86.45h0a8.63,8.63,0,0,0,.29-1.11Z" fill="#f2f2f2" opacity="0.55" /><circle cx="4.38" cy="8.68" r="2.73" fill="url(#az-appservice-bdd213dd-d313-473c-8ff4-0133fd3a9033)" /><circle cx="10.13" cy="13.67" r="1.78" fill="url(#az-appservice-afcc63c5-3649-4476-a742-bcb53a569f3c)" /></symbol>
+<symbol id="az-sqlmi" viewBox="0 0 18 18"><defs><linearGradient id="az-sqlmi-acf2da4b-8aca-4b58-b995-ca6956cf663e" x1="5.41" y1="17.33" x2="5.41" y2="0.61" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#949494" /><stop offset="0.53" stop-color="#a2a2a2" /><stop offset="1" stop-color="#b3b3b3" /></linearGradient><linearGradient id="az-sqlmi-b152b416-25c2-4a4a-9d7f-a0bb2a13f84a" x1="10.04" y1="17.39" x2="10.04" y2="6.82" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.16" stop-color="#1380da" /><stop offset="0.53" stop-color="#3c91e5" /><stop offset="0.82" stop-color="#559cec" /><stop offset="1" stop-color="#5ea0ef" /></linearGradient></defs><path d="M10.32,16.76a.58.58,0,0,1-.57.57H1.07a.57.57,0,0,1-.57-.57V1.18A.56.56,0,0,1,1.07.61H9.75a.57.57,0,0,1,.57.57Z" fill="url(#az-sqlmi-acf2da4b-8aca-4b58-b995-ca6956cf663e)" /><path d="M1.94,6.47A1.07,1.07,0,0,1,3,5.41H7.9A1.07,1.07,0,0,1,9,6.47H9A1.07,1.07,0,0,1,7.9,7.54H3A1.07,1.07,0,0,1,1.94,6.47Z" fill="#003067" /><path d="M1.94,3.31A1.07,1.07,0,0,1,3,2.24H7.9A1.07,1.07,0,0,1,9,3.31H9A1.07,1.07,0,0,1,7.9,4.37H3A1.07,1.07,0,0,1,1.94,3.31Z" fill="#003067" /><circle cx="3.06" cy="3.31" r="0.72" fill="#50e6ff" /><circle cx="3.06" cy="6.47" r="0.72" fill="#50e6ff" /><path d="M17.5,14.08a3.36,3.36,0,0,0-2.91-3.22,4.22,4.22,0,0,0-4.35-4A4.32,4.32,0,0,0,6.1,9.64a4,4,0,0,0-3.52,3.85,4.06,4.06,0,0,0,4.2,3.9l.37,0H14l.17,0A3.39,3.39,0,0,0,17.5,14.08Z" fill="url(#az-sqlmi-b152b416-25c2-4a4a-9d7f-a0bb2a13f84a)" /><path d="M13.61,14.45V11.09h-.93v4.12h2.45v-.76ZM6.51,12.8A2.23,2.23,0,0,1,6,12.49a.44.44,0,0,1-.12-.32.34.34,0,0,1,.15-.3.66.66,0,0,1,.42-.12,1.66,1.66,0,0,1,1,.29v-.86a2.89,2.89,0,0,0-1-.15,1.69,1.69,0,0,0-1.09.33,1.1,1.1,0,0,0-.41.89,1.34,1.34,0,0,0,.94,1.2,2.51,2.51,0,0,1,.61.36.42.42,0,0,1,.15.32.34.34,0,0,1-.15.3.75.75,0,0,1-.45.12,1.63,1.63,0,0,1-1.08-.42v.92A2.25,2.25,0,0,0,6,15.28,1.91,1.91,0,0,0,7.15,15a1.07,1.07,0,0,0,.43-.91,1,1,0,0,0-.25-.7A2.36,2.36,0,0,0,6.51,12.8Zm5.16,1.58A2.37,2.37,0,0,0,12,13.12,2.28,2.28,0,0,0,11.75,12a1.77,1.77,0,0,0-.69-.74A1.94,1.94,0,0,0,10,11,2.21,2.21,0,0,0,9,11.29a1.87,1.87,0,0,0-.73.77A2.52,2.52,0,0,0,8,13.2a2.26,2.26,0,0,0,.24,1.05,1.87,1.87,0,0,0,.68.74,2,2,0,0,0,1,.29l.85,1h1.2l-1.19-1.1A1.82,1.82,0,0,0,11.67,14.38Zm-.93-.25a.92.92,0,0,1-.76.35.91.91,0,0,1-.75-.36,1.5,1.5,0,0,1-.28-1,1.46,1.46,0,0,1,.29-1,.92.92,0,0,1,.77-.37.86.86,0,0,1,.74.37,1.54,1.54,0,0,1,.28,1A1.47,1.47,0,0,1,10.74,14.13Z" fill="#f2f2f2" /></symbol>
+<symbol id="az-vnet" viewBox="0 0 18 18"><defs><linearGradient id="az-vnet-f020fb7e-2243-4501-8153-5d69bd3c34f7" x1="9.88" y1="8.59" x2="11.52" y2="10.23" gradientTransform="translate(2.03 -0.4) rotate(-0.08)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#86d633" /><stop offset="1" stop-color="#5e9624" /></linearGradient><linearGradient id="az-vnet-b3c2bc94-8c7c-48a2-9719-6ee899a43a97" x1="6.18" y1="8.59" x2="7.81" y2="10.23" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#86d633" /><stop offset="1" stop-color="#5e9624" /></linearGradient><linearGradient id="az-vnet-e900c35d-0958-4d4f-b28f-302eeaaf52f5" x1="2.48" y1="8.59" x2="4.11" y2="10.23" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#86d633" /><stop offset="1" stop-color="#5e9624" /></linearGradient></defs><circle cx="12.74" cy="8.99" r="1.16" fill="url(#az-vnet-f020fb7e-2243-4501-8153-5d69bd3c34f7)" /><circle cx="9.04" cy="9" r="1.16" fill="url(#az-vnet-b3c2bc94-8c7c-48a2-9719-6ee899a43a97)" /><circle cx="5.34" cy="9" r="1.16" fill="url(#az-vnet-e900c35d-0958-4d4f-b28f-302eeaaf52f5)" /><path d="M2.61,7.28h.94a.3.3,0,0,1,.3.3v6.94a.6.6,0,0,1-.6.6H2.31a0,0,0,0,1,0,0V7.58a.3.3,0,0,1,.3-.3Z" transform="translate(13.18 16.93) rotate(134.92)" fill="#50e6ff" /><path d="M2.56,2.91H3.5a.3.3,0,0,1,.3.3v7.43a0,0,0,0,1,0,0H2.86a.6.6,0,0,1-.6-.6V3.21a.3.3,0,0,1,.3-.3Z" transform="translate(5.66 -0.16) rotate(44.92)" fill="#1490df" /><path d="M14.15,7.28h.94a.6.6,0,0,1,.6.6v6.94a.3.3,0,0,1-.3.3h-.94a.3.3,0,0,1-.3-.3V7.28a0,0,0,0,1,0,0Z" transform="translate(12.32 -7.28) rotate(45.08)" fill="#50e6ff" /><path d="M14.81,2.91h.94a0,0,0,0,1,0,0v7.43a.3.3,0,0,1-.3.3H14.5a.3.3,0,0,1-.3-.3V3.51a.6.6,0,0,1,.6-.6Z" transform="translate(30.36 0.99) rotate(135.08)" fill="#1490df" /></symbol>
+<symbol id="az-subnet" viewBox="0 0 18 18"><defs><linearGradient id="az-subnet-bceb60dd-8b8c-4098-94f8-aeb4db2edaef" x1="9.033" y1="10.305" x2="9.033" y2="7.695" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5e9624" /><stop offset="0.241" stop-color="#6fb02a" /><stop offset="0.501" stop-color="#7cc52f" /><stop offset="0.756" stop-color="#83d232" /><stop offset="1" stop-color="#86d633" /></linearGradient></defs><g id="az-subnet-ac75c21e-2a93-464f-8048-f1518dab8b75"><g><path d="M9.031,7.7A1.305,1.305,0,1,0,10.338,9,1.305,1.305,0,0,0,9.031,7.7Z" fill="url(#az-subnet-bceb60dd-8b8c-4098-94f8-aeb4db2edaef)" /><g><path d="M2.961,7.374h.888a.284.284,0,0,1,.284.284v6.551a.568.568,0,0,1-.568.568H2.677a0,0,0,0,1,0,0V7.659A.284.284,0,0,1,2.961,7.374Z" transform="translate(13.653 16.485) rotate(134.919)" fill="#50e6ff" /><path d="M2.913,3.244H3.8a.284.284,0,0,1,.284.284v7.015a0,0,0,0,1,0,0H3.2a.568.568,0,0,1-.568-.568V3.528a.284.284,0,0,1,.284-.284Z" transform="translate(5.847 -0.358) rotate(44.919)" fill="#1490df" /><path d="M13.867,7.374h.888a.568.568,0,0,1,.568.568v6.551a.284.284,0,0,1-.284.284h-.888a.284.284,0,0,1-.284-.284V7.374a0,0,0,0,1,0,0Z" transform="translate(12.132 -7.079) rotate(45.081)" fill="#50e6ff" /><path d="M14.483,3.244h.888a0,0,0,0,1,0,0v7.015a.284.284,0,0,1-.284.284H14.2a.284.284,0,0,1-.284-.284V3.812a.568.568,0,0,1,.568-.568Z" transform="translate(29.879 1.435) rotate(135.081)" fill="#1490df" /></g></g></g></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><!-- lock_closed_24_regular --><path d="M12 1a5 5 0 0 1 5 5v2.01c1.68.13 3 1.53 3 3.24v7.5c0 1.8-1.46 3.25-3.25 3.25h-9.5A3.25 3.25 0 0 1 4 18.75v-7.5a3.25 3.25 0 0 1 3-3.24V6a5 5 0 0 1 5-5M7.25 9.5c-.97 0-1.75.78-1.75 1.75v7.5c0 .97.78 1.75 1.75 1.75h9.5c.97 0 1.75-.78 1.75-1.75v-7.5c0-.97-.78-1.75-1.75-1.75zM12 13.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5M12 2.5A3.5 3.5 0 0 0 8.5 6v2h7V6A3.5 3.5 0 0 0 12 2.5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><!-- shield_checkmark_24_regular --><path d="M3 5.75c0-.41.34-.75.75-.75q3.99 0 7.8-2.85c.27-.2.63-.2.9 0Q16.26 5 20.25 5c.41 0 .75.34.75.75V11q0 .5-.04 1a7 7 0 0 0-1.46-.69V6.48a14.4 14.4 0 0 1-7.5-2.8 14.4 14.4 0 0 1-7.5 2.8V11c0 4.15 2.33 7.22 7.13 9.28q.4.84 1 1.52l-.36.15a.8.8 0 0 1-.54 0C5.96 19.68 3 16 3 11zM23 17.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0m-2.15-2.35a.5.5 0 0 0-.7 0l-3.65 3.64-1.65-1.64a.5.5 0 0 0-.7.7l2 2c.2.2.5.2.7 0l4-4a.5.5 0 0 0 0-.7"/></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><!-- database_24_regular --><path d="M4 6c0-.7.32-1.3.77-1.78a6 6 0 0 1 1.8-1.2A14 14 0 0 1 12 2c2.08 0 4 .38 5.43 1.02q1.1.48 1.8 1.2c.45.49.77 1.09.77 1.78v12c0 .7-.32 1.3-.77 1.78q-.7.72-1.8 1.2A14 14 0 0 1 12 22c-2.08 0-4-.38-5.43-1.02a6 6 0 0 1-1.8-1.2A2.6 2.6 0 0 1 4 18zm1.5 0c0 .2.09.46.37.75q.4.46 1.31.86c1.2.54 2.9.89 4.82.89s3.62-.35 4.82-.89q.9-.4 1.31-.86c.28-.3.37-.54.37-.75s-.09-.46-.37-.75q-.4-.46-1.31-.86c-1.2-.54-2.9-.89-4.82-.89s-3.62.35-4.82.89q-.9.4-1.31.86c-.28.3-.37.54-.37.75m13 2.4a7 7 0 0 1-1.07.58A14 14 0 0 1 12 10c-2.08 0-4-.38-5.43-1.02A7 7 0 0 1 5.5 8.4V18c0 .2.09.46.37.75q.4.46 1.31.86c1.2.54 2.9.89 4.82.89s3.62-.35 4.82-.89q.9-.4 1.31-.86c.28-.3.37-.54.37-.75z"/></symbol>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0f6cbd"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#5c2d91"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0e700e"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#037579"/>
+    </marker>
+  </defs>
+
+  <!-- Crisp light Fluent 2 outer canvas -->
+  <rect x="0.5" y="0.5" width="1119" height="467" rx="10" fill="#f5f9fc" stroke="#d8e1ea"/>
+
+  <!-- Top header bar -->
+  <text x="28" y="34" class="h1">Contoso Orders · Modern Azure PaaS Architecture</text>
+  <text x="28" y="53" class="sub">Private virtual network · Passwordless Microsoft Entra Managed Identity · Zero secrets in code</text>
+
+  <!-- Top-right architecture posture pills -->
+  <rect x="754" y="18" width="160" height="26" rx="13" fill="#f1faf1" stroke="#9fd89f"/>
+  <use href="#i-shield" x="766" y="23.5" width="15" height="15" style="fill:#0e700e"/>
+  <text x="787" y="35.5" class="chip" style="fill:#0e700e">0 passwords · 0 CVEs</text>
+
+  <rect x="924" y="18" width="168" height="26" rx="13" fill="#f3eefc" stroke="#c8b2eb"/>
+  <use href="#i-lock" x="936" y="23.5" width="15" height="15" style="fill:#5c2d91"/>
+  <text x="957" y="35.5" class="chip" style="fill:#5c2d91">Entra-only · Private DB</text>
+
+  <line x1="28" y1="68" x2="1092" y2="68" stroke="#e1e8f0"/>
+
+  <!-- Left column: Contoso Users & Microsoft Entra ID -->
+  <g transform="translate(28, 92)">
+    <rect x="0" y="0" width="212" height="118" rx="8" fill="#ffffff" stroke="#d8e1ea"/>
+    <rect x="0" y="0" width="212" height="4" rx="2" fill="#0f6cbd"/>
+    <use href="#az-users" x="18" y="18" width="38" height="38"/>
+    <text x="68" y="35" class="card-title">Contoso Users</text>
+    <text x="68" y="52" class="card-sub">Sales &amp; operations</text>
+    <rect x="18" y="72" width="176" height="28" rx="5" fill="#ebf3fc" stroke="#b4d6fa"/>
+    <text x="106" y="90" text-anchor="middle" class="chip" style="fill:#0f6cbd">HTTPS · Tenant browser session</text>
+  </g>
+
+  <g transform="translate(28, 266)">
+    <rect x="0" y="0" width="212" height="142" rx="8" fill="#ffffff" stroke="#d4c4ef"/>
+    <rect x="0" y="0" width="212" height="4" rx="2" fill="#5c2d91"/>
+    <use href="#az-identity" x="18" y="18" width="38" height="38"/>
+    <text x="68" y="34" class="card-title">Microsoft Entra ID</text>
+    <text x="68" y="51" class="card-sub">Control &amp; data plane</text>
+    <rect x="18" y="68" width="176" height="24" rx="5" fill="#f3eefc"/>
+    <text x="106" y="84" text-anchor="middle" class="chip" style="fill:#5c2d91">App Service Easy Auth</text>
+    <rect x="18" y="100" width="176" height="24" rx="5" fill="#f3eefc"/>
+    <text x="106" y="116" text-anchor="middle" class="chip" style="fill:#5c2d91">Managed Identity JWT tokens</text>
+  </g>
+
+  <!-- Right container: Azure Sweden Central Private VNet -->
+  <rect x="292" y="84" width="800" height="334" rx="10" fill="#ffffff" stroke="#0f6cbd" stroke-width="1.5"/>
+  <rect x="292" y="84" width="800" height="36" rx="9" fill="#ebf3fc"/>
+  <rect x="292" y="112" width="800" height="8" fill="#ebf3fc"/>
+  <line x1="292" y1="120" x2="1092" y2="120" stroke="#c5def8"/>
+  <use href="#az-vnet" x="308" y="91" width="22" height="22"/>
+  <text x="338" y="107" class="zone-title">Azure · Sweden Central · Private Virtual Network (10.20.0.0/16)</text>
+
+  <!-- App Service Subnet -->
+  <rect x="312" y="136" width="308" height="264" rx="8" fill="#fafcff" stroke="#9ac5f0" stroke-dasharray="6 4"/>
+  <use href="#az-subnet" x="326" y="147" width="18" height="18"/>
+  <text x="350" y="160" class="sub-title" style="fill:#0f6cbd">APP SERVICE SUBNET · VNET INTEGRATION</text>
+
+  <!-- App Service Card -->
+  <g transform="translate(326, 174)">
+    <rect x="0" y="0" width="280" height="210" rx="8" fill="#ffffff" stroke="#d8e1ea"/>
+    <rect x="0" y="0" width="280" height="4" rx="2" fill="#0f6cbd"/>
+    <use href="#az-appservice" x="16" y="18" width="40" height="40"/>
+    <text x="68" y="35" class="card-title">Azure App Service</text>
+    <text x="68" y="52" class="card-sub">Windows · ASP.NET MVC 5 (.NET 4.7.2)</text>
+
+    <line x1="16" y1="70" x2="264" y2="70" stroke="#edf1f5"/>
+
+    <text x="16" y="90" class="chip" style="fill:#242424">Runtime &amp; driver</text>
+    <text x="16" y="107" class="card-sub">Microsoft.Data.SqlClient 6.0.2 + Azure.Identity</text>
+
+    <text x="16" y="131" class="chip" style="fill:#242424">Identity &amp; security</text>
+    <text x="16" y="148" class="card-sub">System-Assigned Managed Identity</text>
+    <text x="16" y="164" class="card-sub">Entra Easy Auth (NameIdentifier in Global.cs)</text>
+
+    <rect x="16" y="175" width="248" height="24" rx="5" fill="#f1faf1" stroke="#b6e2b6"/>
+    <text x="140" y="191" text-anchor="middle" class="chip" style="fill:#0e700e">Web.config: 0 secrets · 0 NuGet CVEs</text>
+  </g>
+
+  <!-- SQL MI Subnet -->
+  <rect x="676" y="136" width="396" height="264" rx="8" fill="#f9fcfa" stroke="#8ec8a3" stroke-dasharray="6 4"/>
+  <use href="#az-subnet" x="690" y="147" width="18" height="18"/>
+  <text x="714" y="160" class="sub-title" style="fill:#0e700e">SQL MI SUBNET · PRIVATE ENDPOINT ONLY</text>
+
+  <!-- SQL Managed Instance Card -->
+  <g transform="translate(690, 174)">
+    <rect x="0" y="0" width="368" height="210" rx="8" fill="#ffffff" stroke="#c8e1d1"/>
+    <rect x="0" y="0" width="368" height="4" rx="2" fill="#0e700e"/>
+    <use href="#az-sqlmi" x="16" y="16" width="40" height="40"/>
+    <text x="68" y="33" class="card-title">Azure SQL Managed Instance</text>
+    <text x="68" y="50" class="card-sub">General Purpose · Entra-only · Patched by Azure</text>
+
+    <line x1="16" y1="68" x2="352" y2="68" stroke="#e8f0eb"/>
+
+    <!-- Database 1: ContosoOrders -->
+    <g transform="translate(16, 80)">
+      <rect x="0" y="0" width="154" height="86" rx="6" fill="#f1faf1" stroke="#9fd89f"/>
+      <use href="#i-database" x="10" y="10" width="18" height="18" style="fill:#0e700e"/>
+      <text x="34" y="24" class="db-title">ContosoOrders</text>
+      <text x="12" y="44" class="db-sub">Customers · Products</text>
+      <text x="12" y="59" class="db-sub">Orders · OrderLines</text>
+      <text x="12" y="75" class="chip" style="fill:#0e700e">MI: read, write, exec</text>
+    </g>
+
+    <!-- Database 2: ContosoArchive -->
+    <g transform="translate(198, 80)">
+      <rect x="0" y="0" width="154" height="86" rx="6" fill="#e3f5f4" stroke="#8fd3d0"/>
+      <use href="#i-database" x="10" y="10" width="18" height="18" style="fill:#037579"/>
+      <text x="34" y="24" class="db-title">ContosoArchive</text>
+      <text x="12" y="44" class="db-sub">ArchivedOrders</text>
+      <text x="12" y="59" class="db-sub">(historical orders)</text>
+      <text x="12" y="75" class="chip" style="fill:#037579">MI: read-only</text>
+    </g>
+
+    <!-- Cross-DB 3-part join indicator -->
+    <line x1="170" y1="123" x2="195" y2="123" stroke="#037579" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arr-teal)"/>
+
+    <rect x="16" y="176" width="336" height="23" rx="5" fill="#e3f5f4"/>
+    <text x="184" y="191.5" text-anchor="middle" class="chip" style="fill:#037579">dbo.vCustomerHistory cross-DB 3-part view preserved unchanged</text>
+  </g>
+
+  <!-- Connectors -->
+  <!-- Users -> App Service (HTTPS + Easy Auth) -->
+  <polyline points="240,152 268,152 268,236 322,236" fill="none" stroke="#0f6cbd" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <rect x="210" y="218" width="96" height="20" rx="4" fill="#ffffff" stroke="#b4d6fa"/>
+  <text x="258" y="232" text-anchor="middle" class="edge-lbl" style="fill:#0f6cbd">HTTPS · Easy Auth</text>
+
+  <!-- Users <-> Entra ID (Sign-in) -->
+  <line x1="134" y1="210" x2="134" y2="262" stroke="#5c2d91" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-purple)"/>
+  <text x="142" y="241" class="edge-sub" style="fill:#5c2d91">Entra sign-in</text>
+
+  <!-- App Service -> Entra ID (Managed Identity token) -->
+  <polyline points="326,336 244,336" fill="none" stroke="#5c2d91" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-purple)"/>
+  <rect x="249" y="314" width="70" height="18" rx="4" fill="#ffffff" stroke="#d4c4ef"/>
+  <text x="284" y="326.5" text-anchor="middle" class="edge-sub" style="fill:#5c2d91">SQL token</text>
+
+  <!-- App Service -> SQL MI (Private TCP 1433, Managed Identity) -->
+  <line x1="606" y1="278" x2="686" y2="278" stroke="#0e700e" stroke-width="2.8" marker-end="url(#arr-green)"/>
+  <rect x="611" y="246" width="70" height="26" rx="4" fill="#ffffff" stroke="#9fd89f"/>
+  <text x="646" y="257.5" text-anchor="middle" class="edge-lbl" style="fill:#0e700e">TCP 1433</text>
+  <text x="646" y="268.5" text-anchor="middle" class="edge-sub">Entra MI</text>
+
+  <!-- Bottom strip -->
+  <text x="28" y="447" class="foot">Routes: / (Dashboard &amp; New Order)  ·  /Home/History/{id} (Cross-DB View)  ·  /Home/Health (JSON Probe)</text>
+  <text x="1092" y="447" text-anchor="end" class="sub">No public DB endpoint · No SAS · No storage keys</text>
+</svg>
