@@ -1,60 +1,28 @@
 # Contoso Orders Web Portal (v2.4)
 
-> **Internal Application Documentation** · Contoso IT Operations · Release 2.4 (October 2014)
-> **Owner:** Contoso Commercial IT Team · **Environment:** On-Premises Production (`CONTOSO-SQL14`)
+> **Internal Application Documentation** · Contoso Commercial IT · Release 2.4 (October 2014)
+> **Host:** `CONTOSO-SQL14` (`10.10.1.10`) · **Environment:** On-Premises Production (Private LAN)
 
-Internal order entry and customer order-history portal used by Contoso sales staff. Runs on a single on-premises Windows server hosting both **Internet Information Services (IIS)** and **Microsoft SQL Server 2014 Express**.
+Internal order entry and customer history portal used by Contoso sales staff. Runs on a single on-premises Windows server hosting both Internet Information Services (IIS) and Microsoft SQL Server 2014 Express.
 
 ---
 
-## System architecture (on-premises, single server)
+## System architecture
 
-```mermaid
-flowchart LR
-  User["Sales Staff Browser<br>(Corporate LAN · HTTP :80)"] --> IIS["IIS Web Server<br>ContosoOrders AppPool<br>ASP.NET MVC 5 / .NET Framework"]
-  IIS -->|"ADO.NET (System.Data.SqlClient)<br>SQL Login: contoso_app (Web.config)"| SQL["SQL Server 2014 Express<br>Instance: MSSQLSERVER (TCP 1433)"]
-  subgraph Host["Server CONTOSO-SQL14 (10.10.1.10 · Private LAN)"]
-    IIS
-    SQL --> DB1[("ContosoOrders<br>Customers, Products,<br>Orders, OrderLines<br>dbo.usp_CreateOrder<br>dbo.vCustomerHistory")]
-    SQL --> DB2[("ContosoArchive<br>ArchivedOrders<br>(2011-2013 History)")]
-    DB1 -. "Cross-database three-part query<br>ContosoArchive.dbo.ArchivedOrders" .-> DB2
-  end
-```
-
-```text
-+-----------------------------------------------------------------------------+
-|  CONTOSO-SQL14 (10.10.1.10 - Windows Server, Private Datacenter LAN)        |
-|                                                                             |
-|   [ Sales Browser ] --HTTP :80--> [ IIS: ContosoOrders (ASP.NET MVC 5) ]    |
-|                                               |                             |
-|                        System.Data.SqlClient  |  Web.config (SQL Login)     |
-|                                               v                             |
-|                  [ SQL Server 2014 SP3 Express (MSSQLSERVER :1433) ]        |
-|                          |                                  |               |
-|                          v                                  v               |
-|             +------------------------+         +-------------------------+  |
-|             |     ContosoOrders      |  VIEW   |     ContosoArchive      |  |
-|             |  - dbo.Customers       | ------> |  - dbo.ArchivedOrders   |  |
-|             |  - dbo.Products        | 3-part  |    (historical orders)  |  |
-|             |  - dbo.Orders          |  name   +-------------------------+  |
-|             |  - dbo.OrderLines      |                                      |
-|             |  - dbo.usp_CreateOrder |                                      |
-|             +------------------------+                                      |
-+-----------------------------------------------------------------------------+
-```
+![Contoso Orders v2.4 On-Premises System Architecture (Visio diagram)](docs/architecture-2014.svg)
 
 ---
 
 ## Technical stack
 
-| Component | Version / Configuration | Notes |
+| Component | Configuration | Notes |
 |---|---|---|
-| **Web Framework** | ASP.NET MVC 5 (C#, Razor views) | Classic `.NET Framework` web application (`Web.config` + `Global.asax`) |
-| **Data Access** | ADO.NET (`System.Data.SqlClient`) | Direct SQL queries and stored procedure calls in `App_Code\OrdersRepository.cs` |
-| **Database Engine** | Microsoft SQL Server 2014 SP3 Express (64-bit) | Default instance `MSSQLSERVER`, TCP `1433`, Mixed Mode authentication, `SIMPLE` recovery |
-| **Databases** | `ContosoOrders` + `ContosoArchive` | Compatibility level `120` (SQL Server 2014); linked via cross-database view `dbo.vCustomerHistory` |
-| **Web Hosting** | IIS (`ContosoOrders` site, HTTP port 80) | Co-located on the database host `CONTOSO-SQL14` |
-| **Authentication** | SQL Server Login (`contoso_app`) | Connection string configured in `ContosoOrders\Web.config` (password applied at deployment) |
+| Web framework | ASP.NET MVC 5 (C#, Razor) | Classic `.NET Framework` web app (`Web.config` + `Global.asax`) |
+| Data access | ADO.NET (`System.Data.SqlClient`) | Queries and stored procedure calls in `App_Code\OrdersRepository.cs` |
+| Database engine | SQL Server 2014 SP3 Express (64-bit) | Instance `MSSQLSERVER`, TCP `1433`, Mixed Mode auth, `SIMPLE` recovery |
+| Databases | `ContosoOrders` + `ContosoArchive` | Compatibility level `120`; linked by cross-database view `dbo.vCustomerHistory` |
+| Web hosting | IIS (`ContosoOrders`, HTTP :80) | Co-located on `CONTOSO-SQL14` |
+| Authentication | SQL login (`contoso_app`) | Connection string configured in `ContosoOrders\Web.config` |
 
 ---
 
@@ -62,40 +30,35 @@ flowchart LR
 
 | Route | Method | Description |
 |---|---|---|
-| `/` | `GET` | Executive KPIs, latest orders list, and quick New Order form |
-| `/Home/CreateOrder` | `POST` | Submits a new order via `dbo.usp_CreateOrder` (anti-forgery protected) |
-| `/Home/History/{id}` | `GET` | Full customer history combining active (`ContosoOrders`) and historical (`ContosoArchive`) orders through `dbo.vCustomerHistory` |
-| `/Home/Health` | `GET` | Diagnostic JSON endpoint returning web host name, SQL Server instance, and engine version |
+| `/` | `GET` | Order KPIs, latest orders table, and new order entry form |
+| `/Home/CreateOrder` | `POST` | Inserts a new order via `dbo.usp_CreateOrder` (anti-forgery protected) |
+| `/Home/History/{id}` | `GET` | Full customer history combining active (`ContosoOrders`) and archived (`ContosoArchive`) orders via `dbo.vCustomerHistory` |
+| `/Home/Health` | `GET` | JSON diagnostic probe returning web host name, SQL Server instance, and engine version |
 
 ---
 
-## Database objects and cross-database dependency
+## Cross-database dependency
 
-`ContosoOrders` depends directly on `ContosoArchive` on the same SQL Server instance. The view `dbo.vCustomerHistory` in `ContosoOrders` unions `ContosoOrders.dbo.Orders` with `ContosoArchive.dbo.ArchivedOrders` using a three-part name, while `dbo.usp_CreateOrder` inserts an order header and line item transactionally inside `ContosoOrders`. Both databases must stay on the same SQL Server instance (or the view must be rewritten) for `/Home/History/{id}` to work.
+`ContosoOrders` depends directly on `ContosoArchive` on the same SQL Server instance. The view `dbo.vCustomerHistory` unions `ContosoOrders.dbo.Orders` with `ContosoArchive.dbo.ArchivedOrders` via a three-part name, while `dbo.usp_CreateOrder` creates an order header and line item transactionally inside `ContosoOrders`. Both databases must stay on the same SQL Server instance unless the view is rewritten.
 
 ---
 
-## Local build and IIS deployment
+## Build and IIS deployment
 
-### Prerequisites
-
-- Windows with Visual Studio 2013+ / Build Tools (`MSBuild` + `.NET Framework 4.7.2` Targeting Pack)
-- Local or accessible SQL Server 2014 instance with `ContosoOrders` and `ContosoArchive` databases
-
-### Build Command
+Requires Windows with Visual Studio / MSBuild (`.NET Framework 4.7.2` targeting pack) and SQL Server 2014 with both databases present:
 
 ```powershell
 msbuild ContosoOrders.sln /restore /p:Configuration=Release
 ```
 
-### IIS deployment checklist (2014 standard runbook)
+Standard deployment to `CONTOSO-SQL14`:
 
-1. Publish Release output to `C:\inetpub\ContosoOrders` on `CONTOSO-SQL14`.
-2. Verify the `ContosoOrders` connection string in `Web.config` points to `Server=localhost;Database=ContosoOrders;User Id=contoso_app;Password=<secret>;`.
+1. Publish Release output to `C:\inetpub\ContosoOrders`.
+2. Verify the `ContosoOrders` connection string in `Web.config` (`Server=localhost;Database=ContosoOrders;User Id=contoso_app;Password=<secret>;`).
 3. Recycle the `ContosoOrders` IIS Application Pool and verify `http://localhost/Home/Health` returns `"status": "ok"`.
 
 ---
 
-## Operational notes and known technical debt
+## Known operational constraints
 
-IIS and SQL Server share one machine (`CONTOSO-SQL14`) with no high availability and no offsite backup schedule. The website signs in with a static SQL login (`contoso_app`) stored in `Web.config`. SQL Server 2014 Express left extended support in July 2024, so it receives no further security patches. Finally, `dbo.vCustomerHistory` reads `ContosoArchive.dbo.ArchivedOrders` via a three-part name, which ties both databases to the same SQL Server instance.
+IIS and SQL Server share a single host (`CONTOSO-SQL14`) with no high availability and no offsite backup schedule. The website authenticates using a static SQL login stored in `Web.config`. SQL Server 2014 Express left extended support in July 2024 and no longer receives security patches.

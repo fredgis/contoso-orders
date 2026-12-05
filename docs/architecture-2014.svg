@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" width="920" height="470" role="img" aria-label="Contoso Orders v2.4 On-Premises Architecture Diagram (Visio 2014 style)">
+  <defs>
+    <!-- Classic Visio 2013 subtle page grid & Office theme gradients -->
+    <pattern id="visioGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#eef2f6" stroke-width="0.7"/>
+    </pattern>
+    <linearGradient id="hdrBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5b8cc7"/>
+      <stop offset="100%" stop-color="#3b6ba5"/>
+    </linearGradient>
+    <linearGradient id="boxIIS" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eaf1fa"/>
+    </linearGradient>
+    <linearGradient id="boxSQL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f3eef8"/>
+    </linearGradient>
+    <linearGradient id="cylBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3a6a9e"/>
+      <stop offset="45%" stop-color="#6fa0d6"/>
+      <stop offset="100%" stop-color="#2e5684"/>
+    </linearGradient>
+    <linearGradient id="cylSlate" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5d6f82"/>
+      <stop offset="45%" stop-color="#8fa3b8"/>
+      <stop offset="100%" stop-color="#485869"/>
+    </linearGradient>
+    <filter id="visioShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="1.5" dy="2" stdDeviation="2" flood-color="#1f2937" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3b6ba5"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#b83b36"/>
+    </marker>
+  </defs>
+
+  <!-- Visio drawing sheet frame -->
+  <rect x="2" y="2" width="916" height="466" fill="#ffffff" stroke="#8fa6c0" stroke-width="1.5"/>
+  <rect x="10" y="10" width="900" height="450" fill="url(#visioGrid)" stroke="#c5d3e2" stroke-width="1"/>
+
+  <!-- Top Visio header bar -->
+  <rect x="10" y="10" width="900" height="36" fill="url(#hdrBlue)"/>
+  <text x="26" y="33" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Contoso Orders Web Portal (v2.4) - On-Premises System Architecture</text>
+  <text x="894" y="32" text-anchor="end" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#dce8f5">Private Datacenter LAN · October 2014</text>
+
+  <!-- Left zone: Corporate LAN / Users -->
+  <rect x="26" y="66" width="194" height="316" rx="3" fill="#f7fafd" stroke="#8aa8cc" stroke-width="1.3" stroke-dasharray="6 3"/>
+  <rect x="26" y="66" width="194" height="24" rx="2" fill="#dce6f2" stroke="#8aa8cc" stroke-width="1"/>
+  <text x="123" y="82" text-anchor="middle" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#244062">Corporate LAN (10.10.0.0/16)</text>
+
+  <!-- Visio Workstation icon + box -->
+  <g transform="translate(50, 128)" filter="url(#visioShadow)">
+    <rect x="0" y="0" width="146" height="110" rx="3" fill="#ffffff" stroke="#4f81bd" stroke-width="1.4"/>
+    <!-- Classic monitor silhouette -->
+    <rect x="46" y="14" width="54" height="34" rx="2" fill="#4f81bd" stroke="#2f5480" stroke-width="1.2"/>
+    <rect x="50" y="18" width="46" height="24" fill="#d9e8f7"/>
+    <rect x="66" y="48" width="14" height="6" fill="#4f81bd"/>
+    <rect x="56" y="54" width="34" height="4" rx="1" fill="#2f5480"/>
+    <text x="73" y="75" text-anchor="middle" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1f3864">Sales Staff PC</text>
+    <text x="73" y="91" text-anchor="middle" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="11" fill="#4b5563">Web Browser (Intranet)</text>
+    <text x="73" y="104" text-anchor="middle" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#6b7280">HTTP :80 · Internal Only</text>
+  </g>
+
+  <!-- Visio note callout under workstation -->
+  <g transform="translate(42, 266)">
+    <polygon points="0,0 148,0 162,14 162,88 0,88" fill="#fff9db" stroke="#d4b44a" stroke-width="1.2"/>
+    <polygon points="148,0 148,14 162,14" fill="#f3e29a" stroke="#d4b44a" stroke-width="1"/>
+    <text x="10" y="20" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#7c5d0b">Access Notes</text>
+    <text x="10" y="37" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#594717">- Intranet access only</text>
+    <text x="10" y="52" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#594717">- No HTTPS / TLS offload</text>
+    <text x="10" y="67" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#594717">- No load balancer / HA</text>
+  </g>
+
+  <!-- Right main container: Single Windows Server CONTOSO-SQL14 -->
+  <rect x="292" y="66" width="602" height="316" rx="3" fill="#ffffff" stroke="#4f81bd" stroke-width="1.8" filter="url(#visioShadow)"/>
+  <rect x="292" y="66" width="602" height="28" rx="2" fill="#dce6f2" stroke="#4f81bd" stroke-width="1.2"/>
+  <!-- Mini Visio server rack glyph in header -->
+  <rect x="304" y="72" width="13" height="16" rx="1.5" fill="#3b6ba5"/>
+  <line x1="307" y1="76" x2="314" y2="76" stroke="#ffffff" stroke-width="1.2"/>
+  <line x1="307" y1="80" x2="314" y2="80" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="310.5" cy="84" r="1.2" fill="#a7f3d0"/>
+  <text x="326" y="85" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1f3864">Server: CONTOSO-SQL14  (10.10.1.10 · Windows Server · 2 vCPU / 4 GB RAM)</text>
+
+  <!-- Web Tier Box: IIS -->
+  <g transform="translate(314, 112)" filter="url(#visioShadow)">
+    <rect x="0" y="0" width="558" height="84" rx="3" fill="url(#boxIIS)" stroke="#4f81bd" stroke-width="1.4"/>
+    <rect x="0" y="0" width="8" height="84" rx="2" fill="#4f81bd"/>
+    <text x="22" y="23" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1f3864">Internet Information Services (IIS) - ContosoOrders Site</text>
+    <text x="22" y="42" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#374151">ASP.NET MVC 5 (C#, Razor) · .NET Framework · AppPool: ContosoOrders · Routes: /, /History, /Health</text>
+    <!-- Embedded Web.config credential badge -->
+    <rect x="22" y="52" width="356" height="22" rx="3" fill="#fff1f2" stroke="#d97775" stroke-width="1"/>
+    <text x="32" y="67" font-family="Consolas, Courier New, monospace" font-size="10" font-weight="700" fill="#9b1c1c">Web.config: System.Data.SqlClient · SQL Login: contoso_app</text>
+    <rect x="390" y="52" width="154" height="22" rx="3" fill="#eef4fb" stroke="#8aa8cc" stroke-width="1"/>
+    <text x="467" y="67" text-anchor="middle" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#244062">HTTP :80 (Local Binding)</text>
+  </g>
+
+  <!-- Data Tier Box: SQL Server 2014 Express -->
+  <g transform="translate(314, 232)" filter="url(#visioShadow)">
+    <rect x="0" y="0" width="558" height="134" rx="3" fill="url(#boxSQL)" stroke="#7c5ca0" stroke-width="1.4"/>
+    <rect x="0" y="0" width="8" height="134" rx="2" fill="#7c5ca0"/>
+    <text x="22" y="22" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#3e2759">Microsoft SQL Server 2014 SP3 Express (Instance: MSSQLSERVER · TCP 1433)</text>
+    <text x="22" y="38" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="11" fill="#4b5563">64-bit · Compatibility Level 120 · Mixed Mode Auth · SIMPLE Recovery · No TDE</text>
+
+    <!-- Cylinder 1: ContosoOrders -->
+    <g transform="translate(26, 49)">
+      <path d="M 0,10 L 0,66 A 104,10 0 0,0 208,66 L 208,10 Z" fill="url(#cylBlue)" stroke="#23456b" stroke-width="1.3"/>
+      <ellipse cx="104" cy="10" rx="104" ry="10" fill="#8bb8e8" stroke="#23456b" stroke-width="1.3"/>
+      <text x="104" y="32" text-anchor="middle" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">ContosoOrders</text>
+      <text x="104" y="48" text-anchor="middle" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#e6f0fa">Customers, Products, Orders, OrderLines</text>
+      <text x="104" y="63" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#dcebfb">usp_CreateOrder · vCustomerHistory</text>
+    </g>
+
+    <!-- Cylinder 2: ContosoArchive -->
+    <g transform="translate(342, 49)">
+      <path d="M 0,10 L 0,66 A 98,10 0 0,0 196,66 L 196,10 Z" fill="url(#cylSlate)" stroke="#334155" stroke-width="1.3"/>
+      <ellipse cx="98" cy="10" rx="98" ry="10" fill="#b4c4d4" stroke="#334155" stroke-width="1.3"/>
+      <text x="98" y="34" text-anchor="middle" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">ContosoArchive</text>
+      <text x="98" y="51" text-anchor="middle" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#e2e8f0">dbo.ArchivedOrders</text>
+      <text x="98" y="65" text-anchor="middle" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="10" fill="#cbd5e1">Historical Orders (2011-2013)</text>
+    </g>
+
+    <!-- Cross-DB 3-part name connector -->
+    <line x1="236" y1="84" x2="338" y2="84" stroke="#b83b36" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrRed)"/>
+    <rect x="242" y="56" width="90" height="22" rx="2" fill="#fff5f5" stroke="#e2a3a0" stroke-width="0.9"/>
+    <text x="287" y="66" text-anchor="middle" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#9b1c1c">3-part name view</text>
+    <text x="287" y="75" text-anchor="middle" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="8.8" fill="#7f1d1d">cross-DB join</text>
+  </g>
+
+  <!-- Orthogonal Visio connector: Sales PC -> IIS -->
+  <polyline points="196,182 254,182 254,154 310,154" fill="none" stroke="#3b6ba5" stroke-width="2" marker-end="url(#arrBlue)"/>
+  <rect x="225" y="137" width="60" height="18" rx="2" fill="#ffffff" stroke="#b6cbe3" stroke-width="0.9"/>
+  <text x="255" y="149" text-anchor="middle" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#244062">HTTP :80</text>
+
+  <!-- Orthogonal Visio connector: IIS -> SQL Server -->
+  <line x1="593" y1="196" x2="593" y2="228" stroke="#3b6ba5" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+  <rect x="468" y="203" width="250" height="19" rx="2" fill="#ffffff" stroke="#b6cbe3" stroke-width="0.9"/>
+  <text x="593" y="216" text-anchor="middle" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#244062">ADO.NET (TCP 1433 · localhost · SQL Login)</text>
+
+  <!-- Bottom Visio drawing title block -->
+  <rect x="26" y="396" width="868" height="50" fill="#ffffff" stroke="#8fa6c0" stroke-width="1.2"/>
+  <line x1="360" y1="396" x2="360" y2="446" stroke="#c5d3e2" stroke-width="1"/>
+  <line x1="650" y1="396" x2="650" y2="446" stroke="#c5d3e2" stroke-width="1"/>
+  <text x="40" y="416" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#4b5563">SYSTEM</text>
+  <text x="40" y="434" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1f3864">Contoso Orders Web Portal (v2.4)</text>
+  <text x="374" y="416" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#4b5563">OWNER / ENVIRONMENT</text>
+  <text x="374" y="434" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="12" fill="#374151">Contoso Commercial IT · On-Premises Prod</text>
+  <text x="664" y="416" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#4b5563">DRAWING / REVISION</text>
+  <text x="664" y="434" font-family="Consolas, monospace" font-size="11.5" fill="#374151">CONTOSO-ORDERS-ARCH.VSDX · Oct 2014</text>
+</svg>
