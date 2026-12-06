@@ -1,64 +1,78 @@
-# Contoso Orders Web Portal (v2.4)
+<h1 align="center">Contoso Orders</h1>
 
-> **Internal Application Documentation** · Contoso Commercial IT · Release 2.4 (October 2014)
-> **Host:** `CONTOSO-SQL14` (`10.10.1.10`) · **Environment:** On-Premises Production (Private LAN)
+<p align="center">
+  <img src="https://img.shields.io/badge/Hosting-Azure%20App%20Service-0f6cbd?style=flat-square&logo=microsoftazure&logoColor=white" alt="Azure App Service">
+  <img src="https://img.shields.io/badge/Database-Azure%20SQL%20Managed%20Instance-0078d4?style=flat-square&logo=microsoftazure&logoColor=white" alt="Azure SQL Managed Instance">
+  <img src="https://img.shields.io/badge/Auth-Microsoft%20Entra%20Managed%20Identity-107c10?style=flat-square" alt="Entra Managed Identity">
+  <img src="https://img.shields.io/badge/Driver-Microsoft.Data.SqlClient%206.0.2-5c2d91?style=flat-square" alt="Microsoft.Data.SqlClient 6.0.2">
+  <img src="https://img.shields.io/badge/Vulnerabilities-0%20CVEs-0e700e?style=flat-square" alt="0 CVEs">
+</p>
 
-Internal order entry and customer history portal used by Contoso sales staff. Runs on a single on-premises Windows server hosting both Internet Information Services (IIS) and Microsoft SQL Server 2014 Express.
+<p align="center">
+  Internal order-management web application for Contoso Ltd, modernized from on-premises IIS and SQL Server 2014 Express to passwordless Azure PaaS.
+</p>
 
 ---
 
-## System architecture
+## Target architecture on Azure
 
-![Contoso Orders v2.4 On-Premises System Architecture (Visio diagram)](docs/architecture-2014.svg)
+![Contoso Orders: Modern Azure PaaS Architecture](docs/architecture-azure.svg)
 
 ---
 
-## Technical stack
+## What changed from 2014
 
-| Component | Configuration | Notes |
+Modernized from tag `legacy-2014` (`CONTOSO-SQL14`, SQL Server 2014 SP3 Express) using Azure Catalyst, GitHub Copilot Modernize CLI, and the Microsoft SQL migration skills:
+
+| Area | Before (`legacy-2014`) | After (`modernize/to-azure`) |
 |---|---|---|
-| Web framework | ASP.NET MVC 5 (C#, Razor) | Classic `.NET Framework` web app (`Web.config` + `Global.asax`) |
-| Data access | ADO.NET (`System.Data.SqlClient`) | Queries and stored procedure calls in `App_Code\OrdersRepository.cs` |
-| Database engine | SQL Server 2014 SP3 Express (64-bit) | Instance `MSSQLSERVER`, TCP `1433`, Mixed Mode auth, `SIMPLE` recovery |
-| Databases | `ContosoOrders` + `ContosoArchive` | Compatibility level `120`; linked by cross-database view `dbo.vCustomerHistory` |
-| Web hosting | IIS (`ContosoOrders`, HTTP :80) | Co-located on `CONTOSO-SQL14` |
-| Authentication | SQL login (`contoso_app`) | Connection string configured in `ContosoOrders\Web.config` |
+| Database engine | SQL Server 2014 SP3 Express (out of support since July 2024) | Azure SQL Managed Instance (General Purpose, Entra-only, private VNet) |
+| Web hosting | Single Windows Server 2019 VM with IIS 10 | Azure App Service (Windows) with VNet integration and Entra Easy Auth |
+| SQL driver | Legacy `System.Data.SqlClient` (31 code occurrences) | `Microsoft.Data.SqlClient` `6.0.2` with `Azure.Identity` |
+| Credentials | Plaintext SQL login and password in `Web.config` | System-Assigned Managed Identity (`Authentication=Active Directory Managed Identity`) |
+| Security advisories | 2 CVEs in `System.Security.Cryptography.Pkcs` `8.0.1` (`CVE-2026-84008`, `CVE-2026-70162`) | Upgraded to `8.0.2` (0 open CVEs across all 41 NuGet packages) |
+| Cross-database view | `dbo.vCustomerHistory` three-part join across `ContosoOrders` and `ContosoArchive` | Preserved unchanged on Azure SQL Managed Instance |
+| Anti-forgery under Easy Auth | Default MVC claim check (`identityprovider`, absent in Entra Easy Auth) | `AntiForgeryConfig.UniqueClaimTypeIdentifier = ClaimTypes.NameIdentifier` in `Global.cs` |
 
 ---
 
-## Application endpoints
+## Security and identity
 
-| Route | Method | Description |
+App Service authenticates to SQL Managed Instance with its system-assigned managed identity (`Authentication=Active Directory Managed Identity`), so `Web.config` holds no username or password and App Service supplies the runtime connection string through its configuration store. Least-privilege database permissions grant `db_datareader`, `db_datawriter`, and `EXECUTE` on `ContosoOrders`, and `db_datareader` only on `ContosoArchive`. End users reach the site over HTTPS behind Microsoft Entra Easy Auth, while all database traffic stays on private Azure virtual networks.
+
+---
+
+## Application routes
+
+| Route | Purpose |
+|---|---|
+| `/` | Dashboard KPIs, latest orders, and new order creation form |
+| `/Home/History/{id}` | Full customer order history joining live orders and archived orders through `dbo.vCustomerHistory` |
+| `/Home/Health` | JSON health probe returning active web host, SQL engine version, and database status |
+
+---
+
+## Databases
+
+| Database | Tables and views | Access granted to App Service MI |
 |---|---|---|
-| `/` | `GET` | Order KPIs, latest orders table, and new order entry form |
-| `/Home/CreateOrder` | `POST` | Inserts a new order via `dbo.usp_CreateOrder` (anti-forgery protected) |
-| `/Home/History/{id}` | `GET` | Full customer history combining active (`ContosoOrders`) and archived (`ContosoArchive`) orders via `dbo.vCustomerHistory` |
-| `/Home/Health` | `GET` | JSON diagnostic probe returning web host name, SQL Server instance, and engine version |
+| `ContosoOrders` | `dbo.Customers`, `dbo.Products`, `dbo.Orders`, `dbo.OrderLines`, view `dbo.vCustomerHistory` | Read, write, execute |
+| `ContosoArchive` | `dbo.ArchivedOrders` | Read only |
+
+The cross-database view `dbo.vCustomerHistory` queries `ContosoArchive.dbo.ArchivedOrders` by three-part name, which is why the workload targets Azure SQL Managed Instance rather than Azure SQL Database.
 
 ---
 
-## Cross-database dependency
+## Build and deploy
 
-`ContosoOrders` depends directly on `ContosoArchive` on the same SQL Server instance. The view `dbo.vCustomerHistory` unions `ContosoOrders.dbo.Orders` with `ContosoArchive.dbo.ArchivedOrders` via a three-part name, while `dbo.usp_CreateOrder` creates an order header and line item transactionally inside `ContosoOrders`. Both databases must stay on the same SQL Server instance unless the view is rewritten.
-
----
-
-## Build and IIS deployment
-
-Requires Windows with Visual Studio / MSBuild (`.NET Framework 4.7.2` targeting pack) and SQL Server 2014 with both databases present:
+Requires Visual Studio Build Tools with MSBuild and the .NET Framework 4.7.2 targeting pack:
 
 ```powershell
 msbuild ContosoOrders.sln /restore /p:Configuration=Release
 ```
 
-Standard deployment to `CONTOSO-SQL14`:
+In production, deployment runs via zip deploy over Kudu with a Microsoft Entra token (basic publishing credentials disabled), and App Service injects the `ContosoOrders` connection string:
 
-1. Publish Release output to `C:\inetpub\ContosoOrders`.
-2. Verify the `ContosoOrders` connection string in `Web.config` (`Server=localhost;Database=ContosoOrders;User Id=contoso_app;Password=<secret>;`).
-3. Recycle the `ContosoOrders` IIS Application Pool and verify `http://localhost/Home/Health` returns `"status": "ok"`.
-
----
-
-## Known operational constraints
-
-IIS and SQL Server share a single host (`CONTOSO-SQL14`) with no high availability and no offsite backup schedule. The website authenticates using a static SQL login stored in `Web.config`. SQL Server 2014 Express left extended support in July 2024 and no longer receives security patches.
+```text
+Server=tcp:<sqlmi-fqdn>,1433;Initial Catalog=ContosoOrders;Authentication=Active Directory Managed Identity;Encrypt=True;TrustServerCertificate=False;
+```

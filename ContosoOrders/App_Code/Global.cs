@@ -1,3 +1,5 @@
+using System.Security.Claims;
+using System.Web.Helpers;
 using System.Web.Mvc;
 using System.Web.Routing;
 
@@ -7,6 +9,9 @@ namespace ContosoOrders
     {
         protected void Application_Start()
         {
+            // App Service Entra Easy Auth provides NameIdentifier without the legacy ACS identityprovider claim.
+            AntiForgeryConfig.UniqueClaimTypeIdentifier = ClaimTypes.NameIdentifier;
+
             ViewEngines.Engines.Clear();
             ViewEngines.Engines.Add(new RazorViewEngine());
 

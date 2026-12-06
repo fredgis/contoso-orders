@@ -1,11 +1,13 @@
 using System;
 using System.Configuration;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 
 namespace ContosoOrders
 {
-    // Plain ADO.NET data access, as written in 2014: one SQL login in Web.config.
+    // Plain ADO.NET data access. Connects to Azure SQL Managed Instance using the App
+    // Service system-assigned managed identity (Microsoft Entra authentication); the
+    // actual connection string is supplied by App Service at runtime.
     public static class OrdersRepository
     {
         private static string ConnectionString
